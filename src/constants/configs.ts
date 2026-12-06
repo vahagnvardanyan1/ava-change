@@ -1,8 +1,7 @@
 export const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ?? "https://ava-exchange.vercel.app";
 
-// Add the username when ready, e.g. "https://t.me/avaexchange".
-export const TELEGRAM_URL = "https://t.me/";
+export const TELEGRAM_URL = "https://t.me/avaexchange7";
 
 export const COINGECKO_API_URL =
   "https://api.coingecko.com/api/v3/simple/price";
