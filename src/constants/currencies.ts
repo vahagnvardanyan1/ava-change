@@ -9,3 +9,6 @@ export const CURRENCY_SYMBOLS: Record<SourceCurrency, string> = {
   AMD: "֏",
   RUB: "₽",
 };
+
+// "buy": the customer pays fiat and receives USDT; "sell" is the reverse.
+export type ExchangeDirection = "buy" | "sell";

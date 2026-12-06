@@ -3,6 +3,7 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
 import type { SelectProps } from "@mui/material/Select";
 import Select from "@mui/material/Select";
@@ -152,7 +153,7 @@ export const UsdtIcon = styled("img")({
   height: 24,
 });
 
-export const DividerCircle = styled(Box)(({ theme }) => ({
+export const SwapButton = styled(IconButton)(({ theme }) => ({
   width: 36,
   height: 36,
   marginInline: "auto",
@@ -165,6 +166,10 @@ export const DividerCircle = styled(Box)(({ theme }) => ({
   color: "var(--mui-palette-primary-main)",
   border: "1px solid var(--mui-palette-divider)",
   backgroundColor: "var(--mui-palette-background-paper)",
+  "&:hover": {
+    backgroundColor: "var(--mui-palette-background-paper)",
+    borderColor: "var(--mui-palette-primary-main)",
+  },
 }));
 
 export const RateLine = styled(Box)(({ theme }) => ({

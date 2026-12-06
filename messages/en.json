@@ -32,5 +32,8 @@
   "calculatorYouPay": "You pay",
   "calculatorYouGet": "You receive",
   "calculatorRate": "1 {currency} ≈ {rate} USDT",
-  "calculatorCta": "Exchange via Telegram"
+  "calculatorCta": "Exchange via Telegram",
+  "calculatorTitleSell": "Sell USDT",
+  "calculatorRateSell": "1 USDT ≈ {rate} {currency}",
+  "calculatorSwap": "Swap direction"
 }

@@ -32,5 +32,8 @@
   "calculatorYouPay": "Вы отдаёте",
   "calculatorYouGet": "Вы получаете",
   "calculatorRate": "1 {currency} ≈ {rate} USDT",
-  "calculatorCta": "Обменять через Telegram"
+  "calculatorCta": "Обменять через Telegram",
+  "calculatorTitleSell": "Продать USDT",
+  "calculatorRateSell": "1 USDT ≈ {rate} {currency}",
+  "calculatorSwap": "Поменять направление"
 }

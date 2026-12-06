@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import SwapVertIcon from "@mui/icons-material/SwapVert";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import MenuItem from "@mui/material/MenuItem";
 
-import type { SourceCurrency } from "@/constants/currencies";
-import type { IAppStore } from "@/store";
+import type { ExchangeDirection, SourceCurrency } from "@/constants/currencies";
 import { TELEGRAM_URL } from "@/constants/configs";
 import {
   CURRENCY_SYMBOLS,
@@ -15,9 +14,8 @@ import {
   TARGET_CURRENCY,
 } from "@/constants/currencies";
 import { useAnimatedNumber } from "@/hooks/useAnimatedNumber";
+import { useExchangeQuote } from "@/hooks/useExchangeQuote";
 import { useTranslator } from "@/hooks/useTranslator";
-import { useAppStore } from "@/store";
-import { convertToUsdt } from "@/utils/convertToUsdt";
 import { formatNumber } from "@/utils/formatNumber";
 import { sanitizeAmount } from "@/utils/sanitizeAmount";
 
@@ -36,7 +34,7 @@ import {
   CurrencySymbol,
   UsdtBadge,
   UsdtIcon,
-  DividerCircle,
+  SwapButton,
   RateLine,
   CtaButton,
 } from "./styled";
@@ -45,35 +43,75 @@ interface CalculatorProps {
   feePercentage: number;
 }
 
-const ratesSelector = (s: IAppStore) => ({
-  usdtUsd: s.usdtUsd,
-  usdAmd: s.usdAmd,
-  rubAmd: s.rubAmd,
-});
-
 export const Calculator = ({ feePercentage }: CalculatorProps) => {
   const translate = useTranslator();
-  const [from, setFrom] = useState<SourceCurrency>("USD");
+  const [fiat, setFiat] = useState<SourceCurrency>("USD");
+  const [direction, setDirection] = useState<ExchangeDirection>("buy");
   const [amount, setAmount] = useState("1000");
 
-  const rates = useAppStore(ratesSelector);
-
-  const result = useMemo(
-    () => convertToUsdt({ amount: Number(amount), from, rates, feePercentage }),
-    [amount, from, rates, feePercentage],
-  );
-
-  const unitRate = useMemo(
-    () => convertToUsdt({ amount: 1, from, rates, feePercentage }),
-    [from, rates, feePercentage],
-  );
+  const { result, unitRate } = useExchangeQuote({
+    amount: Number(amount),
+    fiat,
+    direction,
+    feePercentage,
+  });
 
   const animatedResult = useAnimatedNumber({ target: result });
+  const isBuy = direction === "buy";
+
+  const fiatSelect = (
+    <CurrencySelect
+      value={fiat}
+      onChange={(e) => setFiat(e.target.value as SourceCurrency)}
+      variant="standard"
+      disableUnderline
+      renderValue={(value) => (
+        <CurrencyOption>
+          <CurrencySymbol>{CURRENCY_SYMBOLS[value]}</CurrencySymbol>
+          {value}
+        </CurrencyOption>
+      )}
+    >
+      {SOURCE_CURRENCIES.map((c) => (
+        <MenuItem key={c} value={c}>
+          <CurrencyOption>
+            <CurrencySymbol>{CURRENCY_SYMBOLS[c]}</CurrencySymbol>
+            {c}
+          </CurrencyOption>
+        </MenuItem>
+      ))}
+    </CurrencySelect>
+  );
+
+  const usdtBadge = (
+    <UsdtBadge>
+      <UsdtIcon src="/usdt.svg" alt="" />
+      {TARGET_CURRENCY}
+    </UsdtBadge>
+  );
+
+  const rateText = isBuy
+    ? translate("calculatorRate", {
+        currency: fiat,
+        rate: formatNumber({
+          value: unitRate,
+          maximumFractionDigits: fiat === "USD" ? 4 : 6,
+        }),
+      })
+    : translate("calculatorRateSell", {
+        currency: fiat,
+        rate: formatNumber({
+          value: unitRate,
+          maximumFractionDigits: fiat === "USD" ? 4 : 2,
+        }),
+      });
 
   return (
     <CalcCard id="calculator" className="animate-fade-in-up-delay-1">
       <CardHeader>
-        <CalcTitle variant="h5">{translate("calculatorTitle")}</CalcTitle>
+        <CalcTitle variant="h5">
+          {translate(isBuy ? "calculatorTitle" : "calculatorTitleSell")}
+        </CalcTitle>
         <FeeChip>
           {translate("calculatorFeeBadge", { fee: feePercentage })}
         </FeeChip>
@@ -91,33 +129,16 @@ export const Calculator = ({ feePercentage }: CalculatorProps) => {
               "aria-label": translate("calculatorYouPay"),
             }}
           />
-          <CurrencySelect
-            value={from}
-            onChange={(e) => setFrom(e.target.value as SourceCurrency)}
-            variant="standard"
-            disableUnderline
-            renderValue={(value) => (
-              <CurrencyOption>
-                <CurrencySymbol>{CURRENCY_SYMBOLS[value]}</CurrencySymbol>
-                {value}
-              </CurrencyOption>
-            )}
-          >
-            {SOURCE_CURRENCIES.map((c) => (
-              <MenuItem key={c} value={c}>
-                <CurrencyOption>
-                  <CurrencySymbol>{CURRENCY_SYMBOLS[c]}</CurrencySymbol>
-                  {c}
-                </CurrencyOption>
-              </MenuItem>
-            ))}
-          </CurrencySelect>
+          {isBuy ? fiatSelect : usdtBadge}
         </FieldRow>
       </FieldBox>
 
-      <DividerCircle aria-hidden>
-        <ArrowDownwardIcon fontSize="small" />
-      </DividerCircle>
+      <SwapButton
+        aria-label={translate("calculatorSwap")}
+        onClick={() => setDirection(isBuy ? "sell" : "buy")}
+      >
+        <SwapVertIcon fontSize="small" />
+      </SwapButton>
 
       <FieldBox>
         <FieldLabel>{translate("calculatorYouGet")}</FieldLabel>
@@ -129,23 +150,12 @@ export const Calculator = ({ feePercentage }: CalculatorProps) => {
               minimumFractionDigits: 2,
             })}
           </ResultValue>
-          <UsdtBadge>
-            <UsdtIcon src="/usdt.svg" alt="" />
-            {TARGET_CURRENCY}
-          </UsdtBadge>
+          {isBuy ? usdtBadge : fiatSelect}
         </FieldRow>
       </FieldBox>
 
       <RateLine>
-        <span>
-          {translate("calculatorRate", {
-            currency: from,
-            rate: formatNumber({
-              value: unitRate,
-              maximumFractionDigits: from === "USD" ? 4 : 6,
-            }),
-          })}
-        </span>
+        <span>{rateText}</span>
         <span>{translate("calculatorFee", { fee: feePercentage })}</span>
       </RateLine>
 
