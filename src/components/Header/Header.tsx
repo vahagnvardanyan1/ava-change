@@ -7,8 +7,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import TagOutlinedIcon from "@mui/icons-material/TagOutlined";
 import CalculateOutlinedIcon from "@mui/icons-material/CalculateOutlined";
 import ShowChartOutlinedIcon from "@mui/icons-material/ShowChartOutlined";
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
 import { useColorScheme } from "@mui/material/styles";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
@@ -52,16 +50,6 @@ const NAV_ITEMS = [
     key: "navMarkets",
     href: "#markets",
     icon: <ShowChartOutlinedIcon fontSize="small" />,
-  },
-  {
-    key: "navWhy",
-    href: "#why",
-    icon: <VerifiedOutlinedIcon fontSize="small" />,
-  },
-  {
-    key: "navFaq",
-    href: "#faq",
-    icon: <HelpOutlineOutlinedIcon fontSize="small" />,
   },
 ] as const;
 

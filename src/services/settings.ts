@@ -5,7 +5,6 @@ import { SETTINGS_DOCUMENT_ID } from "@/sanity/constants";
 
 const FEE_QUERY = `*[_id == $id][0].feePercentage`;
 
-// cache() lets Hero and Faq share one Sanity request per page render.
 export const fetchFeePercentage = cache(async (): Promise<number> => {
   const fee = await sanityClient.fetch<number | null>(
     FEE_QUERY,
