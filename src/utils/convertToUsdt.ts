@@ -1,7 +1,6 @@
 import type { SourceCurrency } from "@/constants/currencies";
 
 export interface UsdtRates {
-  usdtUsd: number;
   usdAmd: number;
   rubAmd: number;
 }
@@ -17,10 +16,10 @@ export const convertToUsdt = ({
   rates: UsdtRates;
   feePercentage: number;
 }): number => {
-  const { usdtUsd, usdAmd, rubAmd } = rates;
+  const { usdAmd, rubAmd } = rates;
 
   // Rates are 0 until the first poll resolves.
-  if (!usdtUsd || !usdAmd || !rubAmd) return 0;
+  if (!usdAmd || !rubAmd) return 0;
 
   const usdPerUnit: Record<SourceCurrency, number> = {
     USD: 1,
@@ -28,7 +27,8 @@ export const convertToUsdt = ({
     RUB: rubAmd / usdAmd,
   };
 
-  const usdt = (amount * usdPerUnit[from]) / usdtUsd;
+  // USDT is pegged 1:1 to USD.
+  const usdt = amount * usdPerUnit[from];
 
   return usdt * (1 - feePercentage / 100);
 };

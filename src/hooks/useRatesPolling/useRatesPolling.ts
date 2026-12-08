@@ -3,7 +3,7 @@
 import { useCallback, useEffect } from "react";
 
 import { RATE_REFRESH_INTERVAL } from "@/constants/configs";
-import { fetchCryptoRates, fetchFiatRates } from "@/services/rates";
+import { fetchFiatRates } from "@/services/rates";
 import { setAppStore } from "@/store";
 
 export const useRatesPolling = () => {
@@ -11,13 +11,9 @@ export const useRatesPolling = () => {
     try {
       setAppStore({ ratesLoading: true, ratesError: null });
 
-      const [crypto, fiat] = await Promise.all([
-        fetchCryptoRates(),
-        fetchFiatRates(),
-      ]);
+      const fiat = await fetchFiatRates();
 
       setAppStore({
-        usdtUsd: crypto.usdtUsd,
         usdAmd: fiat.usdAmd,
         rubAmd: fiat.rubAmd,
         ratesLoading: false,

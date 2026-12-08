@@ -7,7 +7,6 @@ import { convertFromUsdt } from "@/utils/convertFromUsdt";
 import { convertToUsdt } from "@/utils/convertToUsdt";
 
 const ratesSelector = (s: IAppStore) => ({
-  usdtUsd: s.usdtUsd,
   usdAmd: s.usdAmd,
   rubAmd: s.rubAmd,
 });

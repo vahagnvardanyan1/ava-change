@@ -4,6 +4,9 @@ export type SourceCurrency = (typeof SOURCE_CURRENCIES)[number];
 
 export const TARGET_CURRENCY = "USDT";
 
+// USDT is treated as exactly 1 USD everywhere in the app.
+export const USDT_USD_RATE = 1;
+
 export const CURRENCY_SYMBOLS: Record<SourceCurrency, string> = {
   USD: "$",
   AMD: "֏",

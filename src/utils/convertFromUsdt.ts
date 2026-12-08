@@ -12,10 +12,10 @@ export const convertFromUsdt = ({
   rates: UsdtRates;
   feePercentage: number;
 }): number => {
-  const { usdtUsd, usdAmd, rubAmd } = rates;
+  const { usdAmd, rubAmd } = rates;
 
   // Rates are 0 until the first poll resolves.
-  if (!usdtUsd || !usdAmd || !rubAmd) return 0;
+  if (!usdAmd || !rubAmd) return 0;
 
   const unitsPerUsd: Record<SourceCurrency, number> = {
     USD: 1,
@@ -23,7 +23,8 @@ export const convertFromUsdt = ({
     RUB: usdAmd / rubAmd,
   };
 
-  const fiat = amount * usdtUsd * unitsPerUsd[to];
+  // USDT is pegged 1:1 to USD.
+  const fiat = amount * unitsPerUsd[to];
 
   return fiat * (1 - feePercentage / 100);
 };

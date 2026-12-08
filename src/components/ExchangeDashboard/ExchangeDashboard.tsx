@@ -2,6 +2,7 @@
 
 import Alert from "@mui/material/Alert";
 
+import { USDT_USD_RATE } from "@/constants/currencies";
 import { useRatesPolling } from "@/hooks/useRatesPolling";
 import { useTranslator } from "@/hooks/useTranslator";
 import type { IAppStore } from "@/store";
@@ -11,7 +12,6 @@ import { RateCard } from "@/components/RateCard";
 import { DashboardRoot, LiveBadge, LiveDot, CardsGrid } from "./styled";
 
 const selector = (store: IAppStore) => ({
-  usdtUsd: store.usdtUsd,
   usdAmd: store.usdAmd,
   rubAmd: store.rubAmd,
   loading: store.ratesLoading,
@@ -29,11 +29,15 @@ const RATE_CARDS = [
 export const ExchangeDashboard = () => {
   useRatesPolling();
   const translate = useTranslator();
-  const { usdtUsd, usdAmd, rubAmd, loading, error, lastUpdated } =
-    useAppStore(selector);
+  const { usdAmd, rubAmd, loading, error, lastUpdated } = useAppStore(selector);
 
   const usdRub = usdAmd && rubAmd ? usdAmd / rubAmd : 0;
-  const values: Record<string, number> = { usdtUsd, usdAmd, rubAmd, usdRub };
+  const values: Record<string, number> = {
+    usdtUsd: USDT_USD_RATE,
+    usdAmd,
+    rubAmd,
+    usdRub,
+  };
 
   return (
     <DashboardRoot id="rates" className="animate-fade-in-up-delay-2">

@@ -3,9 +3,6 @@ export const BASE_URL =
 
 export const TELEGRAM_URL = "https://t.me/avaexchange7";
 
-export const COINGECKO_API_URL =
-  "https://api.coingecko.com/api/v3/simple/price";
-
 export const COINGECKO_MARKETS_URL =
   "https://api.coingecko.com/api/v3/coins/markets";
 

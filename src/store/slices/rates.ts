@@ -1,7 +1,6 @@
 import type { StateCreator } from "zustand";
 
 export interface IRatesStore {
-  usdtUsd: number;
   usdAmd: number;
   rubAmd: number;
   ratesLoading: boolean;
@@ -10,7 +9,6 @@ export interface IRatesStore {
 }
 
 const createRatesSlice: StateCreator<IRatesStore> = () => ({
-  usdtUsd: 0,
   usdAmd: 0,
   rubAmd: 0,
   ratesLoading: true,
