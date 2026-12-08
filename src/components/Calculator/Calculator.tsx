@@ -49,7 +49,7 @@ export const Calculator = ({ feePercentage }: CalculatorProps) => {
   const [direction, setDirection] = useState<ExchangeDirection>("buy");
   const [amount, setAmount] = useState("1000");
 
-  const { result, unitRate } = useExchangeQuote({
+  const { result } = useExchangeQuote({
     amount: Number(amount),
     fiat,
     direction,
@@ -89,22 +89,6 @@ export const Calculator = ({ feePercentage }: CalculatorProps) => {
       {TARGET_CURRENCY}
     </UsdtBadge>
   );
-
-  const rateText = isBuy
-    ? translate("calculatorRate", {
-        currency: fiat,
-        rate: formatNumber({
-          value: unitRate,
-          maximumFractionDigits: fiat === "USD" ? 4 : 6,
-        }),
-      })
-    : translate("calculatorRateSell", {
-        currency: fiat,
-        rate: formatNumber({
-          value: unitRate,
-          maximumFractionDigits: fiat === "USD" ? 4 : 2,
-        }),
-      });
 
   return (
     <CalcCard id="calculator" className="animate-fade-in-up-delay-1">
@@ -155,7 +139,6 @@ export const Calculator = ({ feePercentage }: CalculatorProps) => {
       </FieldBox>
 
       <RateLine>
-        <span>{rateText}</span>
         <span>{translate("calculatorFee", { fee: feePercentage })}</span>
       </RateLine>
 

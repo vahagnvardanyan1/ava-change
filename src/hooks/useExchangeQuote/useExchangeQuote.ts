@@ -31,6 +31,6 @@ export const useExchangeQuote = ({
         ? convertToUsdt({ amount: value, from: fiat, rates, feePercentage })
         : convertFromUsdt({ amount: value, to: fiat, rates, feePercentage });
 
-    return { result: convert(amount), unitRate: convert(1) };
+    return { result: convert(amount) };
   }, [amount, fiat, direction, rates, feePercentage]);
 };

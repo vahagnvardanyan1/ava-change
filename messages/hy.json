@@ -31,9 +31,7 @@
   "calculatorFeeBadge": "Միջնորդավճար {fee}%",
   "calculatorYouPay": "Վճարում եք",
   "calculatorYouGet": "Ստանում եք",
-  "calculatorRate": "1 {currency} ≈ {rate} USDT",
   "calculatorCta": "Փոխանակել Telegram‑ով",
   "calculatorTitleSell": "Վաճառել USDT",
-  "calculatorRateSell": "1 USDT ≈ {rate} {currency}",
   "calculatorSwap": "Փոխել ուղղությունը"
 }
